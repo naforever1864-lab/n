@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSC CS Final Year Memories 2024 🎓</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Pacifico&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s ease infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.4);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(2deg); }
+            66% { transform: translateY(-10px) rotate(-2deg); }
+        }
+        
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(0.9); }
+            20%, 40%, 60%, 80% { transform: scale(1.1); }
+            50%, 70% { transform: scale(1.05); }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .emoji-rain {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Particle background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleFloat 20s infinite;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Flip card effect */
+        .flip-card {
+            perspective: 1000px;
+            height: 100%;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* Glowing effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.9), 0 0 60px rgba(118, 75, 162, 0.6); }
+        }
+        
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Text gradient animation */
+        .animated-gradient-text {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 4s ease infinite;
+        }
+        
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Sparkle effect */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .sparkle {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        /* Bounce */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        /* Shake */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .shake:hover {
+            animation: shake 0.5s ease;
+        }
+        
+        /* Rotating border */
+        .rotating-border {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .rotating-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            border-radius: 1rem;
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+            background-size: 400% 400%;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Interactive Form Styles */
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1.25rem 1rem 1.25rem 3.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            outline: none;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+        
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -10px;
+            left: 12px;
+            font-size: 0.75rem;
+            background: white;
+            padding: 0 8px;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .form-label {
+            position: absolute;
+            left: 3.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .form-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus ~ .form-icon {
+            transform: translateY(-50%) scale(1.2);
+            filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.5));
+        }
+        
+        /* Button ripple effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.5s, opacity 1s;
+        }
+        
+        .btn-ripple:active::after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+        
+        /* Tab animation */
+        .auth-tab {
+            animation: tabFadeIn 0.4s ease;
+        }
+        
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Input success state */
+        .form-input.valid {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+        
+        .form-input.invalid {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        /* Checkbox style */
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        /* Password strength indicator */
+        .password-strength {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .strength-weak { width: 33%; background: #ef4444; }
+        .strength-medium { width: 66%; background: #f59e0b; }
+        .strength-strong { width: 100%; background: #10b981; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar (hidden initially, shown after login) -->
+    <nav id="mainNavbar" class="gradient-bg text-white p-4 sticky top-0 z-50 shadow-lg hidden">
+        <div class="container mx-auto flex justify-between items-center flex-wrap">
+            <h1 class="text-2xl font-bold">🎓 BSC CS Memories 2024</h1>
+            <div class="flex gap-4 mt-2 md:mt-0">
+                <a href="index.html" class="bg-white text-purple-600 px-4 py-2 rounded transition font-semibold">Home</a>
+                <a href="students.html" class="hover:bg-white hover:text-purple-600 px-4 py-2 rounded transition">Students</a>
+                <a href="memories.html" class="hover:bg-white hover:text-purple-600 px-4 py-2 rounded transition">Memories</a>
+                <a href="gallery.html" class="hover:bg-white hover:text-purple-600 px-4 py-2 rounded transition">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login/Register Landing Section (Shown First) -->
+    <section id="authSection" class="gradient-bg text-white min-h-screen flex items-center justify-center py-20">
+        <div class="container mx-auto text-center px-4">
+            <div class="float-animation mb-12">
+                <h1 class="text-6xl md:text-8xl font-bold mb-6">✨ Final Year Memories ✨</h1>
+                <p class="text-2xl md:text-4xl mb-4">BSC Computer Science</p>
+                <p class="text-3xl md:text-5xl font-bold mb-8">Batch 2024</p>
+            </div>
+            <p class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed">
+                Where friendships are forever and memories last a lifetime! 🚀<br>
+                A celebration of our incredible journey together!
+            </p>
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 max-w-2xl mx-auto shadow-2xl border border-white/20">
+                <h2 class="text-3xl font-bold mb-6">Welcome to Our Memory Book! 🎓</h2>
+                <p class="text-lg mb-6 opacity-90">Join your classmates and relive the best moments of our journey!</p>
+                <button onclick="showAuthModal()" class="w-full bg-white text-purple-600 px-10 py-6 rounded-full font-bold text-2xl hover:bg-purple-100 transition transform hover:scale-105 shadow-2xl">
+                    🚀 Get Started - Login or Register
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section (shown after login) -->
+    <section id="mainContent" class="hidden">
+        <section class="gradient-bg text-white py-20 min-h-screen flex items-center">
+            <div class="container mx-auto text-center px-4">
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 float-animation">✨ Final Year Memories ✨</h1>
+                <p class="text-2xl md:text-4xl mb-4">BSC Computer Science</p>
+                <p class="text-3xl md:text-5xl font-bold mb-8">Batch 2024</p>
+                <p class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Where friendships are forever and memories last a lifetime! 🚀<br>
+                    A celebration of our incredible journey together!
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="students.html" class="bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-purple-100 transition transform hover:scale-105">
+                        👥 View Our Squad
+                    </a>
+                    <a href="memories.html" class="bg-pink-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-pink-600 transition transform hover:scale-105">
+                        💭 Share Memories
+                    </a>
+                    <a href="gallery.html" class="bg-yellow-400 text-gray-800 px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-500 transition transform hover:scale-105">
+                        📸 View Gallery
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    <!-- Features Section -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-16 animated-gradient-text">What We Offer 🌟</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover text-center fade-in-up">
+                <div class="text-6xl mb-4 bounce">👥</div>
+                <h3 class="text-2xl font-bold mb-3 text-purple-600">Student Profiles</h3>
+                <p class="text-gray-600">Create your profile with photos, contact details, and memorable moments!</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover text-center fade-in-up" style="animation-delay: 0.1s">
+                <div class="text-6xl mb-4 heartbeat">💭</div>
+                <h3 class="text-2xl font-bold mb-3 text-purple-600">Memory Wall</h3>
+                <p class="text-gray-600">Share your favorite college memories and moments with everyone!</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover text-center fade-in-up" style="animation-delay: 0.2s">
+                <div class="text-6xl mb-4 pulse-animation">📸</div>
+                <h3 class="text-2xl font-bold mb-3 text-purple-600">Photo Gallery</h3>
+                <p class="text-gray-600">Upload and view group photos from events, trips, and celebrations!</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover text-center fade-in-up" style="animation-delay: 0.3s">
+                <div class="text-6xl mb-4 shake">🔐</div>
+                <h3 class="text-2xl font-bold mb-3 text-purple-600">Secure Access</h3>
+                <p class="text-gray-600">Password-protected profiles. Edit only your own content!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Friendship Quotes Carousel -->
+    <section class="gradient-bg py-20 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-12 text-white slide-in-left">💖 Friendship Forever 💖</h2>
+            <div id="quotesCarousel" class="max-w-4xl mx-auto text-center">
+                <p class="text-3xl md:text-4xl text-white font-light italic mb-6 slide-in-right" id="currentQuote" style="font-family: 'Pacifico', cursive;"></p>
+                <div class="flex justify-center gap-3 mt-8">
+                    <span class="w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer quote-dot" onclick="changeQuote(0)"></span>
+                    <span class="w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer quote-dot" onclick="changeQuote(1)"></span>
+                    <span class="w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer quote-dot" onclick="changeQuote(2)"></span>
+                    <span class="w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer quote-dot" onclick="changeQuote(3)"></span>
+                    <span class="w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer quote-dot" onclick="changeQuote(4)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Moments Timeline -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-16 rainbow-text">🎉 Our Journey Together 🎉</h2>
+        <div class="max-w-4xl mx-auto">
+            <div class="space-y-8">
+                <div class="flex items-center gap-6 scroll-reveal">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl flex-shrink-0 shadow-lg glow">
+                        🎓
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex-1 card-hover">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">First Day of College</h3>
+                        <p class="text-gray-600">Where it all began! Nervous faces, new friendships, and endless possibilities!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 scroll-reveal flex-row-reverse">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl flex-shrink-0 shadow-lg glow">
+                        💻
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex-1 card-hover">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-2">First Coding Challenge</h3>
+                        <p class="text-gray-600">Debugging at 3 AM, group study sessions, and our first "Hello World!"</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 scroll-reveal">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl flex-shrink-0 shadow-lg glow">
+                        🎪
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex-1 card-hover">
+                        <h3 class="text-2xl font-bold text-orange-600 mb-2">College Fest & Events</h3>
+                        <p class="text-gray-600">Cultural nights, tech fests, and memories that we'll never forget!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 scroll-reveal flex-row-reverse">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl flex-shrink-0 shadow-lg glow">
+                        🏆
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex-1 card-hover">
+                        <h3 class="text-2xl font-bold text-green-600 mb-2">Project Presentations</h3>
+                        <p class="text-gray-600">Late nights, teamwork, and the thrill of presenting our innovations!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 scroll-reveal">
+                    <div class="bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl flex-shrink-0 shadow-lg heartbeat">
+                        ❤️
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex-1 card-hover">
+                        <h3 class="text-2xl font-bold text-pink-600 mb-2">Friendships Forever</h3>
+                        <p class="text-gray-600">The bonds we've created will last a lifetime. This is just the beginning!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Superlatives / Awards -->
+    <section class="bg-gradient-to-br from-yellow-100 via-pink-100 to-purple-100 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">🏆 Class Superlatives 🏆</h2>
+            <p class="text-center text-xl text-gray-600 mb-16">Celebrating our unique personalities!</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-purple-400 to-pink-400 p-8 flex flex-col items-center justify-center text-white shadow-xl">
+                            <div class="text-6xl mb-4">💻</div>
+                            <h3 class="text-2xl font-bold">Best Coder</h3>
+                        </div>
+                        <div class="flip-card-back bg-white p-6 flex items-center justify-center shadow-xl">
+                            <p class="text-gray-700 text-center">The programming wizard who makes complex algorithms look easy!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-blue-400 to-cyan-400 p-8 flex flex-col items-center justify-center text-white shadow-xl">
+                            <div class="text-6xl mb-4">😂</div>
+                            <h3 class="text-2xl font-bold">Class Clown</h3>
+                        </div>
+                        <div class="flip-card-back bg-white p-6 flex items-center justify-center shadow-xl">
+                            <p class="text-gray-700 text-center">Always ready with a joke to lighten the mood!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-green-400 to-teal-400 p-8 flex flex-col items-center justify-center text-white shadow-xl">
+                            <div class="text-6xl mb-4">📚</div>
+                            <h3 class="text-2xl font-bold">Bookworm</h3>
+                        </div>
+                        <div class="flip-card-back bg-white p-6 flex items-center justify-center shadow-xl">
+                            <p class="text-gray-700 text-center">The go-to person for notes and study materials!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-red-400 to-pink-400 p-8 flex flex-col items-center justify-center text-white shadow-xl">
+                            <div class="text-6xl mb-4">⏰</div>
+                            <h3 class="text-2xl font-bold">Always Late</h3>
+                        </div>
+                        <div class="flip-card-back bg-white p-6 flex items-center justify-center shadow-xl">
+                            <p class="text-gray-700 text-center">Fashionably late to every single class!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-yellow-400 to-orange-400 p-8 flex flex-col items-center justify-center text-white shadow-xl">
+                            <div class="text-6xl mb-4">🎨</div>
+                            <h3 class="text-2xl font-bold">Most Creative</h3>
+                        </div>
+                        <div class="flip-card-back bg-white p-6 flex items-center justify-center shadow-xl">
+                            <p class="text-gray-700 text-center">Thinking outside the box with innovative ideas!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-indigo-400 to-purple-400 p-8 flex flex-col items-center justify-center text-white shadow-xl">
+                            <div class="text-6xl mb-4">🎤</div>
+                            <h3 class="text-2xl font-bold">Most Talkative</h3>
+                        </div>
+                        <div class="flip-card-back bg-white p-6 flex items-center justify-center shadow-xl">
+                            <p class="text-gray-700 text-center">Never runs out of stories to share!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-12 text-lg italic">Hover over cards to see descriptions! 🎉</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-gradient-to-r from-purple-100 to-pink-100 py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="fade-in-up">
+                    <div class="text-5xl md:text-6xl font-bold gradient-text mb-2" id="studentCount">0</div>
+                    <p class="text-xl text-gray-700">Amazing Students</p>
+                </div>
+                <div class="fade-in-up" style="animation-delay: 0.1s">
+                    <div class="text-5xl md:text-6xl font-bold gradient-text mb-2" id="memoryCount">0</div>
+                    <p class="text-xl text-gray-700">Shared Memories</p>
+                </div>
+                <div class="fade-in-up" style="animation-delay: 0.2s">
+                    <div class="text-5xl md:text-6xl font-bold gradient-text mb-2" id="photoCount">0</div>
+                    <p class="text-xl text-gray-700">Group Photos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown to Graduation -->
+    <section class="bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl md:text-6xl font-bold text-white mb-4 bounce">⏰ Countdown to Graduation! ⏰</h2>
+            <p class="text-white text-xl mb-8">The big day is approaching...</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="bg-white/20 backdrop-blur-md rounded-2xl p-6 pulse-animation">
+                    <div id="countdownDays" class="text-5xl md:text-6xl font-bold text-white mb-2">00</div>
+                    <div class="text-white text-lg font-semibold">Days</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md rounded-2xl p-6 pulse-animation" style="animation-delay: 0.1s">
+                    <div id="countdownHours" class="text-5xl md:text-6xl font-bold text-white mb-2">00</div>
+                    <div class="text-white text-lg font-semibold">Hours</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md rounded-2xl p-6 pulse-animation" style="animation-delay: 0.2s">
+                    <div id="countdownMinutes" class="text-5xl md:text-6xl font-bold text-white mb-2">00</div>
+                    <div class="text-white text-lg font-semibold">Minutes</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md rounded-2xl p-6 pulse-animation" style="animation-delay: 0.3s">
+                    <div id="countdownSeconds" class="text-5xl md:text-6xl font-bold text-white mb-2">00</div>
+                    <div class="text-white text-lg font-semibold">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes & Messages Board -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">💌 Wishes & Messages Board 💌</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Send love and appreciation to your friends!</p>
+        <div class="text-center mb-12">
+            <button onclick="showWishModal()" class="gradient-bg text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                ✍️ Write a Wish
+            </button>
+        </div>
+        <div id="wishesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Wishes will be added here -->
+        </div>
+        <div id="noWishes" class="text-center py-10 hidden">
+            <div class="text-6xl mb-4">💌</div>
+            <p class="text-xl text-gray-600">Be the first to write a wish!</p>
+        </div>
+    </section>
+
+    <!-- Future Aspirations -->
+    <section class="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">🚀 Where Will We Be in 5 Years? 🚀</h2>
+            <p class="text-center text-gray-600 text-xl mb-12">Share your dreams and aspirations!</p>
+            <div class="text-center mb-12">
+                <button onclick="showAspirationModal()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                    🎯 Share Your Dream
+                </button>
+            </div>
+            <div id="aspirationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Aspirations will be added here -->
+            </div>
+            <div id="noAspirations" class="text-center py-10 hidden">
+                <div class="text-6xl mb-4">🎯</div>
+                <p class="text-xl text-gray-600">Be the first to share your future goals!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inside Jokes Collection -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-4 rainbow-text">😂 Our Inside Jokes 😂</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">The jokes only WE understand!</p>
+        <div class="text-center mb-12">
+            <button onclick="showJokeModal()" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                😄 Add an Inside Joke
+            </button>
+        </div>
+        <div id="jokesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Jokes will be added here -->
+        </div>
+        <div id="noJokes" class="text-center py-10 hidden">
+            <div class="text-6xl mb-4">😂</div>
+            <p class="text-xl text-gray-600">Share the first inside joke!</p>
+        </div>
+    </section>
+
+    <!-- Thank You Notes -->
+    <section class="bg-gradient-to-r from-pink-200 via-purple-200 to-blue-200 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">🙏 Thank You Notes 🙏</h2>
+            <p class="text-center text-gray-600 text-xl mb-12">Express gratitude to those who made this journey special!</p>
+            <div class="text-center mb-12">
+                <button onclick="showThankYouModal()" class="bg-gradient-to-r from-pink-500 to-rose-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                    💝 Say Thank You
+                </button>
+            </div>
+            <div id="thanksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Thank you notes will be added here -->
+            </div>
+            <div id="noThanks" class="text-center py-10 hidden">
+                <div class="text-6xl mb-4">🙏</div>
+                <p class="text-xl text-gray-600">Be the first to say thank you!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Hangout Spots -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">📍 Our Favorite Spots 📍</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">The places where we made memories!</p>
+        <div class="text-center mb-12">
+            <button onclick="showSpotModal()" class="bg-gradient-to-r from-green-500 to-teal-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                📌 Add Favorite Spot
+            </button>
+        </div>
+        <div id="spotsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Spots will be added here -->
+        </div>
+        <div id="noSpots" class="text-center py-10 hidden">
+            <div class="text-6xl mb-4">📍</div>
+            <p class="text-xl text-gray-600">Share your favorite college hangout spot!</p>
+        </div>
+    </section>
+
+    <!-- Professor Appreciation -->
+    <section class="bg-gradient-to-br from-indigo-100 via-blue-100 to-purple-100 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">👨‍🏫 Shoutout to Our Professors! 👩‍🏫</h2>
+            <p class="text-center text-gray-600 text-xl mb-12">Thank the amazing teachers who shaped our journey!</p>
+            <div class="text-center mb-12">
+                <button onclick="showProfessorModal()" class="bg-gradient-to-r from-indigo-500 to-blue-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                    🎓 Appreciate a Professor
+                </button>
+            </div>
+            <div id="professorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Professors will be added here -->
+            </div>
+            <div id="noProfessors" class="text-center py-10 hidden">
+                <div class="text-6xl mb-4">👨‍🏫</div>
+                <p class="text-xl text-gray-600">Be the first to appreciate a professor!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Time Capsule Messages -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-4 rainbow-text">⏳ Time Capsule 2030 ⏳</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Write a message to your future self and classmates!</p>
+        <div class="text-center mb-12">
+            <button onclick="showCapsuleModal()" class="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                📝 Write to Future You
+            </button>
+        </div>
+        <div id="capsulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Capsules will be added here -->
+        </div>
+        <div id="noCapsules" class="text-center py-10 hidden">
+            <div class="text-6xl mb-4">⏳</div>
+            <p class="text-xl text-gray-600">Write the first time capsule message!</p>
+        </div>
+    </section>
+
+    <!-- Memorable Quotes -->
+    <section class="bg-gradient-to-r from-orange-100 via-red-100 to-pink-100 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">💬 Memorable Quotes 💬</h2>
+            <p class="text-center text-gray-600 text-xl mb-12">The funniest and most inspiring things said in class!</p>
+            <div class="text-center mb-12">
+                <button onclick="showQuoteModal()" class="bg-gradient-to-r from-orange-500 to-red-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                    🗨️ Add a Quote
+                </button>
+            </div>
+            <div id="quotesWallGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Quotes will be added here -->
+            </div>
+            <div id="noQuotesWall" class="text-center py-10 hidden">
+                <div class="text-6xl mb-4">💬</div>
+                <p class="text-xl text-gray-600">Share the first memorable quote!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Birthday Calendar -->
+    <section class="container mx-auto py-20 px-4">
+        <h2 class="text-5xl font-bold text-center mb-4 animated-gradient-text">🎂 Birthday Calendar 🎂</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Never miss a classmate's birthday!</p>
+        <div class="text-center mb-12">
+            <button onclick="showBirthdayModal()" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+                🎈 Add Your Birthday
+            </button>
+        </div>
+        <div id="birthdaysGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            <!-- Birthdays will be added here -->
+        </div>
+        <div id="noBirthdays" class="text-center py-10 hidden">
+            <div class="text-6xl mb-4">🎂</div>
+            <p class="text-xl text-gray-600">Add your birthday to the calendar!</p>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="container mx-auto py-20 px-4 text-center">
+        <h2 class="text-5xl font-bold mb-6 gradient-text">Join the Memory Book! 📖</h2>
+        <p class="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
+            Don't let these precious moments fade away. Add your profile, share your memories, 
+            and be part of our forever keepsake!
+        </p>
+        <a href="students.html" class="inline-block gradient-bg text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105">
+            Get Started Now! 🚀
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-16">
+        <div class="container mx-auto text-center px-4">
+            <p class="text-lg">🎓 BSC Computer Science Final Year 2024</p>
+            <p class="mt-2">Made with ❤️ for our unforgettable journey</p>
+            <div class="mt-4 flex justify-center gap-4 flex-wrap">
+                <a href="index.html" class="hover:text-purple-200">Home</a>
+                <a href="students.html" class="hover:text-purple-200">Students</a>
+                <a href="memories.html" class="hover:text-purple-200">Memories</a>
+                <a href="gallery.html" class="hover:text-purple-200">Gallery</a>
+            </div>
+            <p class="mt-4 text-sm">✨ Where friendships last forever ✨</p>
+        </div>
+    </footer>
+    </section>
+
+    <!-- Unified Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 rounded-2xl md:rounded-3xl p-1 w-full max-w-[95%] sm:max-w-lg mx-4 shadow-2xl relative overflow-hidden">
+            <div class="bg-white rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+                <!-- Floating particles -->
+                <div class="absolute top-2 right-2 md:top-4 md:right-4 text-xl md:text-3xl animate-spin-slow">✨</div>
+                <div class="absolute bottom-2 left-2 md:bottom-4 md:left-4 text-lg md:text-2xl animate-bounce">🎓</div>
+                <div class="absolute top-1/2 right-4 md:right-8 text-base md:text-xl animate-pulse">💫</div>
+                
+                <!-- Header -->
+                <div class="text-center mb-4 sm:mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto mb-3 sm:mb-4 flex items-center justify-center text-3xl sm:text-4xl animate-bounce shadow-lg">
+                        🎊
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-2 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 bg-clip-text text-transparent">
+                        Final Year Squad!
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-600 font-medium px-2">Let's relive the memories together! 🚀</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex gap-1.5 sm:gap-2 mb-4 sm:mb-6 bg-gray-100 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl">
+                    <button onclick="switchAuthTab('studentLogin')" id="tabStudentLogin" class="flex-1 py-2 sm:py-3 px-1 sm:px-2 rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-md">
+                        🔐 Login
+                    </button>
+                    <button onclick="switchAuthTab('register')" id="tabRegister" class="flex-1 py-2 sm:py-3 px-1 sm:px-2 rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 text-gray-600 hover:bg-white">
+                        ✨ Register
+                    </button>
+                    <button onclick="switchAuthTab('adminLogin')" id="tabAdminLogin" class="flex-1 py-2 sm:py-3 px-1 sm:px-2 rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 text-gray-600 hover:bg-white">
+                        👑 Admin
+                    </button>
+                </div>
+
+                <!-- Student Login Tab -->
+                <div id="studentLoginTab" class="auth-tab">
+                    <div class="space-y-4">
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">🎓</span> Roll Number
+                            </label>
+                            <input type="text" id="loginRollNumber" placeholder="Enter your roll number" required 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-xl focus:border-purple-500 focus:ring-4 focus:ring-purple-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-purple-300">
+                        </div>
+                        
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">🔒</span> Password
+                            </label>
+                            <input type="password" id="loginStudentPassword" placeholder="Enter your password" required 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-xl focus:border-purple-500 focus:ring-4 focus:ring-purple-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-purple-300">
+                        </div>
+
+                        <button onclick="studentLoginAuth()" class="w-full mt-6 bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600 text-white px-6 py-4 rounded-xl font-black text-lg hover:shadow-2xl transition-all transform hover:scale-105 hover:-translate-y-1 relative overflow-hidden group">
+                            <span class="relative z-10">Login to Memories 🚀</span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-pink-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Register Tab -->
+                <div id="registerTab" class="auth-tab hidden">
+                    <form id="registerForm" class="space-y-4">
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">👤</span> Full Name
+                            </label>
+                            <input type="text" id="registerName" placeholder="Your awesome name" required 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-xl focus:border-yellow-500 focus:ring-4 focus:ring-yellow-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-yellow-300">
+                        </div>
+                        
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">🎓</span> Roll Number
+                            </label>
+                            <input type="text" id="registerRoll" placeholder="Your roll number" required 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-xl focus:border-yellow-500 focus:ring-4 focus:ring-yellow-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-yellow-300">
+                        </div>
+                        
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">🔒</span> Password
+                            </label>
+                            <input type="password" id="registerPassword" placeholder="Create a strong password" required 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-xl focus:border-yellow-500 focus:ring-4 focus:ring-yellow-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-yellow-300">
+                        </div>
+                        
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">✅</span> Confirm Password
+                            </label>
+                            <input type="password" id="registerConfirmPassword" placeholder="Re-enter password" required 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-xl focus:border-yellow-500 focus:ring-4 focus:ring-yellow-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-yellow-300">
+                        </div>
+                        
+                        <button type="submit" class="w-full mt-6 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 text-white px-6 py-4 rounded-xl font-black text-lg hover:shadow-2xl transition-all transform hover:scale-105 hover:-translate-y-1 relative overflow-hidden group">
+                            <span class="relative z-10">Join the Squad! 🎉</span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-red-500 to-yellow-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Admin Login Tab -->
+                <div id="adminLoginTab" class="auth-tab hidden">
+                    <div class="space-y-4">
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">👑</span> Admin Username
+                            </label>
+                            <input type="text" id="adminUsername" placeholder="Admin username" 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-pink-50 to-purple-50 border-2 border-pink-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-pink-300">
+                        </div>
+                        
+                        <div class="group">
+                            <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                                <span class="text-xl">🔐</span> Admin Password
+                            </label>
+                            <input type="password" id="adminPassword" placeholder="Admin password" 
+                                class="w-full px-4 py-3.5 bg-gradient-to-r from-pink-50 to-purple-50 border-2 border-pink-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 outline-none transition-all text-gray-800 font-semibold placeholder-gray-400 group-hover:border-pink-300">
+                        </div>
+
+                        <button onclick="adminLogin()" class="w-full mt-6 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 text-white px-6 py-4 rounded-xl font-black text-lg hover:shadow-2xl transition-all transform hover:scale-105 hover:-translate-y-1 relative overflow-hidden group">
+                            <span class="relative z-10">Admin Access 👑</span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        const ADMIN_USERNAME = 'nabeel';
+        const ADMIN_PASSWORD = 'nabeel2006';
+
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                showMainContent();
+            }
+            
+            const memories = JSON.parse(localStorage.getItem('memories')) || [];
+            const groupPhotos = JSON.parse(localStorage.getItem('groupPhotos')) || [];
+            
+            // Animate counts
+            animateCount('studentCount', students.length);
+            animateCount('memoryCount', memories.length);
+            animateCount('photoCount', groupPhotos.length);
+            
+            // Create emoji rain
+            setTimeout(() => createEmojiRain('🎓'), 500);
+        });
+        
+        function showAuthModal() {
+            showModal('authModal');
+            switchAuthTab('studentLogin'); // Default to student login tab
+        }
+        
+        function switchAuthTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.add('hidden'));
+            
+            // Reset all tab buttons
+            document.getElementById('tabStudentLogin').className = 'flex-1 py-3 px-4 rounded-lg font-semibold transition bg-gray-200 text-gray-700 hover:bg-gray-300';
+            document.getElementById('tabRegister').className = 'flex-1 py-3 px-4 rounded-lg font-semibold transition bg-gray-200 text-gray-700 hover:bg-gray-300';
+            document.getElementById('tabAdminLogin').className = 'flex-1 py-3 px-4 rounded-lg font-semibold transition bg-gray-200 text-gray-700 hover:bg-gray-300';
+            
+            // Show selected tab
+            if (tabName === 'studentLogin') {
+                document.getElementById('studentLoginTab').classList.remove('hidden');
+                document.getElementById('tabStudentLogin').className = 'flex-1 py-3 px-4 rounded-lg font-semibold transition bg-purple-600 text-white';
+            } else if (tabName === 'register') {
+                document.getElementById('registerTab').classList.remove('hidden');
+                document.getElementById('tabRegister').className = 'flex-1 py-3 px-4 rounded-lg font-semibold transition bg-yellow-500 text-white';
+            } else if (tabName === 'adminLogin') {
+                document.getElementById('adminLoginTab').classList.remove('hidden');
+                document.getElementById('tabAdminLogin').className = 'flex-1 py-3 px-4 rounded-lg font-semibold transition bg-pink-600 text-white';
+            }
+        }
+        
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        function showMainContent() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('mainNavbar').classList.remove('hidden');
+        }
+        
+        // Student Login
+        function studentLoginAuth() {
+            const rollNumber = document.getElementById('loginRollNumber').value.trim();
+            const password = document.getElementById('loginStudentPassword').value;
+            
+            const student = students.find(s => s.roll.toLowerCase() === rollNumber.toLowerCase());
+            
+            if (student && student.password === password) {
+                const currentUser = { id: student.id, role: 'student', name: student.name, roll: student.roll };
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                sessionStorage.setItem('isAdmin', 'false');
+                closeModal('authModal');
+                showMainContent();
+                createEmojiRain('🎉');
+                alert(`Welcome back, ${student.name}! 🎉`);
+            } else {
+                alert('Invalid roll number or password! ❌');
+            }
+        }
+        
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value.trim();
+            const roll = document.getElementById('registerRoll').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            const existingStudent = students.find(s => s.roll.toLowerCase() === roll.toLowerCase());
+            if (existingStudent) {
+                alert('This roll number is already registered! ❌');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match! ❌');
+                return;
+            }
+            
+            if (password.length < 4) {
+                alert('Password must be at least 4 characters long! ❌');
+                return;
+            }
+            
+            const student = {
+                id: Date.now(),
+                name: name,
+                roll: roll,
+                phone: '',
+                nickname: '',
+                photo: `https://i.pravatar.cc/300?img=${Math.floor(Math.random() * 70)}`,
+                bio: '',
+                password: password,
+                registered: true
+            };
+            
+            students.push(student);
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            const currentUser = { id: student.id, role: 'student', name: student.name, roll: student.roll };
+            sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+            sessionStorage.setItem('isAdmin', 'false');
+            
+            closeModal('authModal');
+            showMainContent();
+            createEmojiRain('🎊');
+            alert(`Registration successful! Welcome ${name}! 🎉`);
+        });
+        
+        // Admin Login
+        function adminLogin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                const currentUser = { username: ADMIN_USERNAME, role: 'admin' };
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                sessionStorage.setItem('isAdmin', 'true');
+                closeModal('authModal');
+                showMainContent();
+                createEmojiRain('👑');
+                alert('Welcome Admin! 👑');
+            } else {
+                alert('Invalid credentials! ❌');
+            }
+        }
+        
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+        
+        function animateCount(elementId, target) {
+            const element = document.getElementById(elementId);
+            let current = 0;
+            const increment = Math.ceil(target / 30);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = current;
+            }, 50);
+        }
+        
+        function createEmojiRain(emoji) {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const emojiEl = document.createElement('div');
+                    emojiEl.className = 'emoji-rain';
+                    emojiEl.textContent = emoji;
+                    emojiEl.style.left = Math.random() * 100 + '%';
+                    emojiEl.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    emojiEl.style.animation = `fall ${Math.random() * 2 + 3}s linear`;
+                    document.body.appendChild(emojiEl);
+                    
+                    setTimeout(() => emojiEl.remove(), 5000);
+                }, i * 150);
+            }
+        }
+        
+        // Friendship Quotes Carousel
+        const friendshipQuotes = [
+            "Friends are the family we choose for ourselves ❤️",
+            "Together we laughed, together we cried, together we made memories! 🎓",
+            "These moments, these people, these memories will last forever! ✨",
+            "Side by side or miles apart, real friends are always close to the heart 💝",
+            "The best part of our journey? Walking it together! 🚀"
+        ];
+        
+        let currentQuoteIndex = 0;
+        
+        function changeQuote(index) {
+            currentQuoteIndex = index;
+            document.getElementById('currentQuote').textContent = friendshipQuotes[index];
+            
+            // Update dots
+            document.querySelectorAll('.quote-dot').forEach((dot, i) => {
+                dot.style.opacity = i === index ? '1' : '0.5';
+            });
+        }
+        
+        // Auto-rotate quotes
+        setInterval(() => {
+            currentQuoteIndex = (currentQuoteIndex + 1) % friendshipQuotes.length;
+            changeQuote(currentQuoteIndex);
+        }, 5000);
+        
+        // Initialize first quote
+        if (document.getElementById('currentQuote')) {
+            changeQuote(0);
+        }
+        
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('DOMContentLoaded', revealOnScroll);
+        
+        // Countdown to Graduation Timer
+        const graduationDate = new Date('2024-06-30T10:00:00').getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = graduationDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdownDays').textContent = days < 10 ? '0' + days : days;
+            document.getElementById('countdownHours').textContent = hours < 10 ? '0' + hours : hours;
+            document.getElementById('countdownMinutes').textContent = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('countdownSeconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Wishes & Messages
+        let wishes = JSON.parse(localStorage.getItem('wishes')) || [];
+        
+        function showWishModal() {
+            showModal('wishModal');
+        }
+        
+        function renderWishes() {
+            const grid = document.getElementById('wishesGrid');
+            const noWishes = document.getElementById('noWishes');
+            
+            if (wishes.length === 0) {
+                grid.innerHTML = '';
+                noWishes.classList.remove('hidden');
+                return;
+            }
+            
+            noWishes.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            wishes.slice().reverse().forEach(wish => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">💌</div>
+                    <p class="text-gray-800 mb-4 font-medium">"${wish.message}"</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold text-purple-600">- ${wish.from}</span>
+                        <span class="text-gray-500">${wish.to ? 'To: ' + wish.to : ''}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Future Aspirations
+        let aspirations = JSON.parse(localStorage.getItem('aspirations')) || [];
+        
+        function showAspirationModal() {
+            showModal('aspirationModal');
+        }
+        
+        function renderAspirations() {
+            const grid = document.getElementById('aspirationsGrid');
+            const noAspirations = document.getElementById('noAspirations');
+            
+            if (aspirations.length === 0) {
+                grid.innerHTML = '';
+                noAspirations.classList.remove('hidden');
+                return;
+            }
+            
+            noAspirations.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            aspirations.slice().reverse().forEach(asp => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">🎯</div>
+                    <p class="text-gray-800 mb-3 font-medium">"${asp.dream}"</p>
+                    <span class="font-bold text-blue-600">- ${asp.name}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Inside Jokes
+        let jokes = JSON.parse(localStorage.getItem('jokes')) || [];
+        
+        function showJokeModal() {
+            showModal('jokeModal');
+        }
+        
+        function renderJokes() {
+            const grid = document.getElementById('jokesGrid');
+            const noJokes = document.getElementById('noJokes');
+            
+            if (jokes.length === 0) {
+                grid.innerHTML = '';
+                noJokes.classList.remove('hidden');
+                return;
+            }
+            
+            noJokes.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            jokes.slice().reverse().forEach(joke => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">😂</div>
+                    <p class="text-gray-800 mb-3 font-medium italic">"${joke.joke}"</p>
+                    <span class="text-sm text-gray-600">Shared by ${joke.author}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Thank You Notes
+        let thanks = JSON.parse(localStorage.getItem('thanks')) || [];
+        
+        function showThankYouModal() {
+            showModal('thankYouModal');
+        }
+        
+        function renderThanks() {
+            const grid = document.getElementById('thanksGrid');
+            const noThanks = document.getElementById('noThanks');
+            
+            if (thanks.length === 0) {
+                grid.innerHTML = '';
+                noThanks.classList.remove('hidden');
+                return;
+            }
+            
+            noThanks.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            thanks.slice().reverse().forEach(thank => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-pink-100 to-rose-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">🙏</div>
+                    <p class="text-gray-800 mb-3 font-medium">"${thank.message}"</p>
+                    <div class="flex justify-between text-sm">
+                        <span class="font-bold text-pink-600">From: ${thank.from}</span>
+                        <span class="font-bold text-rose-600">To: ${thank.to}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Render all on load
+        window.addEventListener('DOMContentLoaded', function() {
+            renderWishes();
+            renderAspirations();
+            renderJokes();
+            renderThanks();
+        });
+    </script>
+    
+    <!-- Wish Modal -->
+    <div id="wishModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Write a Wish 💌</h3>
+            <form id="wishForm" class="space-y-4">
+                <input type="text" id="wishFrom" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 outline-none">
+                <input type="text" id="wishTo" placeholder="To (Optional)" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 outline-none">
+                <textarea id="wishMessage" placeholder="Write your wish or message..." rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition">Send Wish 💌</button>
+                    <button type="button" onclick="closeModal('wishModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Aspiration Modal -->
+    <div id="aspirationModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Share Your Dream 🎯</h3>
+            <form id="aspirationForm" class="space-y-4">
+                <input type="text" id="aspirationName" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+                <textarea id="aspirationDream" placeholder="Where do you see yourself in 5 years?" rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Share Dream 🚀</button>
+                    <button type="button" onclick="closeModal('aspirationModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Joke Modal -->
+    <div id="jokeModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Share Inside Joke 😂</h3>
+            <form id="jokeForm" class="space-y-4">
+                <input type="text" id="jokeAuthor" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 outline-none">
+                <textarea id="jokeText" placeholder="Share the inside joke..." rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-yellow-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition">Share Joke 😄</button>
+                    <button type="button" onclick="closeModal('jokeModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Thank You Modal -->
+    <div id="thankYouModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Say Thank You 🙏</h3>
+            <form id="thankYouForm" class="space-y-4">
+                <input type="text" id="thankFrom" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 outline-none">
+                <input type="text" id="thankTo" placeholder="To (Name or Group)" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 outline-none">
+                <textarea id="thankMessage" placeholder="Write your thank you message..." rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition">Send Thanks 💝</button>
+                    <button type="button" onclick="closeModal('thankYouModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Favorite Spot Modal -->
+    <div id="spotModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Add Favorite Spot 📍</h3>
+            <form id="spotForm" class="space-y-4">
+                <input type="text" id="spotName" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-green-500 outline-none">
+                <input type="text" id="spotPlace" placeholder="Place Name (e.g., College Canteen)" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-green-500 outline-none">
+                <textarea id="spotMemory" placeholder="What made this place special?" rows="3" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-green-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">Add Spot 📌</button>
+                    <button type="button" onclick="closeModal('spotModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Professor Appreciation Modal -->
+    <div id="professorModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Appreciate a Professor 👨‍🏫</h3>
+            <form id="professorForm" class="space-y-4">
+                <input type="text" id="profStudentName" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 outline-none">
+                <input type="text" id="profName" placeholder="Professor's Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 outline-none">
+                <textarea id="profMessage" placeholder="What did you learn from them?" rows="3" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Appreciate 🎓</button>
+                    <button type="button" onclick="closeModal('professorModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Time Capsule Modal -->
+    <div id="capsuleModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Time Capsule 2030 ⏳</h3>
+            <form id="capsuleForm" class="space-y-4">
+                <input type="text" id="capsuleName" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 outline-none">
+                <textarea id="capsuleMessage" placeholder="Message to your future self in 2030..." rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 outline-none"></textarea>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition">Save Message 📝</button>
+                    <button type="button" onclick="closeModal('capsuleModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quote Modal -->
+    <div id="quoteModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Add Memorable Quote 💬</h3>
+            <form id="quoteForm" class="space-y-4">
+                <input type="text" id="quoteAuthor" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none">
+                <textarea id="quoteText" placeholder="The quote..." rows="2" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none"></textarea>
+                <input type="text" id="quoteSaidBy" placeholder="Who said it?" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none">
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition">Add Quote 🗨️</button>
+                    <button type="button" onclick="closeModal('quoteModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Birthday Modal -->
+    <div id="birthdayModal" class="modal">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-3xl font-bold mb-6 gradient-text text-center">Add Your Birthday 🎂</h3>
+            <form id="birthdayForm" class="space-y-4">
+                <input type="text" id="birthdayName" placeholder="Your Name" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 outline-none">
+                <input type="date" id="birthdayDate" required class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-pink-500 outline-none">
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition">Add Birthday 🎈</button>
+                    <button type="button" onclick="closeModal('birthdayModal')" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Wish Form Submit
+        document.getElementById('wishForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const wish = {
+                id: Date.now(),
+                from: document.getElementById('wishFrom').value,
+                to: document.getElementById('wishTo').value,
+                message: document.getElementById('wishMessage').value,
+                postedBy: currentUser ? (currentUser.name || currentUser.username) : 'Anonymous',
+                postedById: currentUser ? currentUser.id : null,
+                date: new Date().toLocaleDateString()
+            };
+            wishes.push(wish);
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+            renderWishes();
+            closeModal('wishModal');
+            createEmojiRain('💌');
+            this.reset();
+        });
+        
+        // Aspiration Form Submit
+        document.getElementById('aspirationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const aspiration = {
+                id: Date.now(),
+                name: document.getElementById('aspirationName').value,
+                dream: document.getElementById('aspirationDream').value
+            };
+            aspirations.push(aspiration);
+            localStorage.setItem('aspirations', JSON.stringify(aspirations));
+            renderAspirations();
+            closeModal('aspirationModal');
+            createEmojiRain('🎯');
+            this.reset();
+        });
+        
+        // Joke Form Submit
+        document.getElementById('jokeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const joke = {
+                id: Date.now(),
+                author: document.getElementById('jokeAuthor').value,
+                joke: document.getElementById('jokeText').value
+            };
+            jokes.push(joke);
+            localStorage.setItem('jokes', JSON.stringify(jokes));
+            renderJokes();
+            closeModal('jokeModal');
+            createEmojiRain('😂');
+            this.reset();
+        });
+        
+        // Thank You Form Submit
+        document.getElementById('thankYouForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const thank = {
+                id: Date.now(),
+                from: document.getElementById('thankFrom').value,
+                to: document.getElementById('thankTo').value,
+                message: document.getElementById('thankMessage').value
+            };
+            thanks.push(thank);
+            localStorage.setItem('thanks', JSON.stringify(thanks));
+            renderThanks();
+            closeModal('thankYouModal');
+            createEmojiRain('🙏');
+            this.reset();
+        });
+
+        // Favorite Spots
+        let spots = JSON.parse(localStorage.getItem('spots')) || [];
+        
+        function showSpotModal() {
+            showModal('spotModal');
+        }
+        
+        function renderSpots() {
+            const grid = document.getElementById('spotsGrid');
+            const noSpots = document.getElementById('noSpots');
+            
+            if (spots.length === 0) {
+                grid.innerHTML = '';
+                noSpots.classList.remove('hidden');
+                return;
+            }
+            
+            noSpots.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            spots.slice().reverse().forEach(spot => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-green-100 to-teal-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">📍</div>
+                    <h4 class="text-xl font-bold text-green-700 mb-2">${spot.place}</h4>
+                    <p class="text-gray-700 mb-3">${spot.memory}</p>
+                    <span class="text-sm font-semibold text-teal-600">- ${spot.name}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        document.getElementById('spotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const spot = {
+                id: Date.now(),
+                name: document.getElementById('spotName').value,
+                place: document.getElementById('spotPlace').value,
+                memory: document.getElementById('spotMemory').value
+            };
+            spots.push(spot);
+            localStorage.setItem('spots', JSON.stringify(spots));
+            renderSpots();
+            closeModal('spotModal');
+            createEmojiRain('📍');
+            this.reset();
+        });
+
+        // Professor Appreciation
+        let professors = JSON.parse(localStorage.getItem('professors')) || [];
+        
+        function showProfessorModal() {
+            showModal('professorModal');
+        }
+        
+        function renderProfessors() {
+            const grid = document.getElementById('professorsGrid');
+            const noProfessors = document.getElementById('noProfessors');
+            
+            if (professors.length === 0) {
+                grid.innerHTML = '';
+                noProfessors.classList.remove('hidden');
+                return;
+            }
+            
+            noProfessors.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            professors.slice().reverse().forEach(prof => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-indigo-100 to-blue-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">👨‍🏫</div>
+                    <h4 class="text-xl font-bold text-indigo-700 mb-2">${prof.profName}</h4>
+                    <p class="text-gray-700 mb-3 italic">"${prof.message}"</p>
+                    <span class="text-sm font-semibold text-blue-600">- ${prof.studentName}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        document.getElementById('professorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const prof = {
+                id: Date.now(),
+                studentName: document.getElementById('profStudentName').value,
+                profName: document.getElementById('profName').value,
+                message: document.getElementById('profMessage').value
+            };
+            professors.push(prof);
+            localStorage.setItem('professors', JSON.stringify(professors));
+            renderProfessors();
+            closeModal('professorModal');
+            createEmojiRain('👨‍🏫');
+            this.reset();
+        });
+
+        // Time Capsule
+        let capsules = JSON.parse(localStorage.getItem('capsules')) || [];
+        
+        function showCapsuleModal() {
+            showModal('capsuleModal');
+        }
+        
+        function renderCapsules() {
+            const grid = document.getElementById('capsulesGrid');
+            const noCapsules = document.getElementById('noCapsules');
+            
+            if (capsules.length === 0) {
+                grid.innerHTML = '';
+                noCapsules.classList.remove('hidden');
+                return;
+            }
+            
+            noCapsules.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            capsules.slice().reverse().forEach(capsule => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-purple-100 via-pink-100 to-orange-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">⏳</div>
+                    <p class="text-gray-800 mb-4 font-medium italic">"${capsule.message}"</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-purple-600">- ${capsule.name}</span>
+                        <span class="text-sm text-gray-500">📅 Open in 2030</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        document.getElementById('capsuleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const capsule = {
+                id: Date.now(),
+                name: document.getElementById('capsuleName').value,
+                message: document.getElementById('capsuleMessage').value
+            };
+            capsules.push(capsule);
+            localStorage.setItem('capsules', JSON.stringify(capsules));
+            renderCapsules();
+            closeModal('capsuleModal');
+            createEmojiRain('⏳');
+            this.reset();
+        });
+
+        // Memorable Quotes
+        let quotesWall = JSON.parse(localStorage.getItem('quotesWall')) || [];
+        
+        function showQuoteModal() {
+            showModal('quoteModal');
+        }
+        
+        function renderQuotesWall() {
+            const grid = document.getElementById('quotesWallGrid');
+            const noQuotesWall = document.getElementById('noQuotesWall');
+            
+            if (quotesWall.length === 0) {
+                grid.innerHTML = '';
+                noQuotesWall.classList.remove('hidden');
+                return;
+            }
+            
+            noQuotesWall.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            quotesWall.slice().reverse().forEach(quote => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-orange-100 to-red-100 rounded-2xl shadow-lg p-6 card-hover';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">💬</div>
+                    <p class="text-gray-800 mb-4 font-bold text-lg">"${quote.text}"</p>
+                    <div class="text-sm text-gray-600">
+                        <p class="mb-1">🗣️ Said by: <span class="font-semibold">${quote.saidBy}</span></p>
+                        <p>📝 Shared by: <span class="font-semibold">${quote.author}</span></p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const quote = {
+                id: Date.now(),
+                author: document.getElementById('quoteAuthor').value,
+                text: document.getElementById('quoteText').value,
+                saidBy: document.getElementById('quoteSaidBy').value
+            };
+            quotesWall.push(quote);
+            localStorage.setItem('quotesWall', JSON.stringify(quotesWall));
+            renderQuotesWall();
+            closeModal('quoteModal');
+            createEmojiRain('💬');
+            this.reset();
+        });
+
+        // Birthday Calendar
+        let birthdays = JSON.parse(localStorage.getItem('birthdays')) || [];
+        
+        function showBirthdayModal() {
+            showModal('birthdayModal');
+        }
+        
+        function renderBirthdays() {
+            const grid = document.getElementById('birthdaysGrid');
+            const noBirthdays = document.getElementById('noBirthdays');
+            
+            if (birthdays.length === 0) {
+                grid.innerHTML = '';
+                noBirthdays.classList.remove('hidden');
+                return;
+            }
+            
+            noBirthdays.classList.add('hidden');
+            grid.innerHTML = '';
+            
+            birthdays.slice().reverse().forEach(birthday => {
+                const date = new Date(birthday.date);
+                const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                const formattedDate = `${monthNames[date.getMonth()]} ${date.getDate()}`;
+                
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-pink-100 to-purple-100 rounded-xl shadow-lg p-4 text-center card-hover';
+                card.innerHTML = `
+                    <div class="text-3xl mb-2">🎂</div>
+                    <h4 class="font-bold text-lg text-pink-600 mb-1">${birthday.name}</h4>
+                    <p class="text-sm text-purple-600 font-semibold">${formattedDate}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        document.getElementById('birthdayForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const birthday = {
+                id: Date.now(),
+                name: document.getElementById('birthdayName').value,
+                date: document.getElementById('birthdayDate').value
+            };
+            birthdays.push(birthday);
+            localStorage.setItem('birthdays', JSON.stringify(birthdays));
+            renderBirthdays();
+            closeModal('birthdayModal');
+            createEmojiRain('🎂');
+            this.reset();
+        });
+
+        // Render all new features on load
+        window.addEventListener('DOMContentLoaded', function() {
+            renderSpots();
+            renderProfessors();
+            renderCapsules();
+            renderQuotesWall();
+            renderBirthdays();
+        });
+    </script>
+</body>
+</html>
